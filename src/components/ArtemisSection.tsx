@@ -1,15 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteConfig } from '../config/siteConfig';
-import {
-  computeWaveformBarHeights,
-  formatAudioTime,
-  resolvePublicAsset,
-} from '../utils/exhibitionUtils';
+import { resolvePublicAsset } from '../utils/exhibitionUtils';
 import { ArtemisStageFallback, ResilientImage } from './ProceduralVisuals';
 import { RevealSection } from './RevealSection';
 
-const SIMULATED_DURATION_SEC = 6;
-const WAVEFORM_BAR_COUNT = 16;
+const SIMULATED_DURATION_MS = 8650;
 
 /**
  * Plays a warm, futuristic harmonic welcome chime via Web Audio API when
@@ -110,63 +105,21 @@ export function ArtemisSection() {
   const { artemisSection } = siteConfig;
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const webAudioCtxRef = useRef<AudioContext | null>(null);
-  const rafRef = useRef<number>(0);
-  const simStartWallRef = useRef<number>(0);
-  const simBaseOffsetRef = useRef<number>(0);
+  const fallbackTimerRef = useRef<number | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioFallbackMode, setAudioFallbackMode] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(SIMULATED_DURATION_SEC);
-  const [wavePhase, setWavePhase] = useState(0);
 
   const stopWebAudio = useCallback(() => {
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
     if (webAudioCtxRef.current) {
       webAudioCtxRef.current.close().catch(() => {});
       webAudioCtxRef.current = null;
     }
   }, []);
-
-  // Animate 16-bar equalizer smoothly and advance simulated timer when in fallback mode
-  useEffect(() => {
-    if (!isPlaying) {
-      if (rafRef.current) {
-        window.cancelAnimationFrame(rafRef.current);
-        rafRef.current = 0;
-      }
-      return;
-    }
-
-    let lastTick = performance.now();
-    const tick = (now: number) => {
-      const dt = (now - lastTick) / 1000;
-      lastTick = now;
-
-      setWavePhase((prev) => prev + dt * 2.2);
-
-      if (audioFallbackMode) {
-        const elapsed = simBaseOffsetRef.current + (now - simStartWallRef.current) / 1000;
-        if (elapsed >= SIMULATED_DURATION_SEC) {
-          setCurrentTime(0);
-          simBaseOffsetRef.current = 0;
-          setIsPlaying(false);
-          stopWebAudio();
-          return;
-        }
-        setCurrentTime(elapsed);
-      }
-
-      rafRef.current = window.requestAnimationFrame(tick);
-    };
-
-    rafRef.current = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) {
-        window.cancelAnimationFrame(rafRef.current);
-        rafRef.current = 0;
-      }
-    };
-  }, [isPlaying, audioFallbackMode, stopWebAudio]);
 
   useEffect(() => {
     return () => {
@@ -174,26 +127,23 @@ export function ArtemisSection() {
     };
   }, [stopWebAudio]);
 
-  const startSimulatedPlayback = useCallback(
-    (offsetSec: number) => {
-      setAudioFallbackMode(true);
-      setDuration(SIMULATED_DURATION_SEC);
-      simBaseOffsetRef.current = offsetSec >= SIMULATED_DURATION_SEC ? 0 : offsetSec;
-      simStartWallRef.current = performance.now();
-      setCurrentTime(simBaseOffsetRef.current);
+  const startSimulatedPlayback = useCallback(() => {
+    setAudioFallbackMode(true);
+    stopWebAudio();
+    webAudioCtxRef.current = playWelcomeHarmonicChime();
+    setIsPlaying(true);
+    fallbackTimerRef.current = window.setTimeout(() => {
+      setIsPlaying(false);
       stopWebAudio();
-      webAudioCtxRef.current = playWelcomeHarmonicChime();
-      setIsPlaying(true);
-    },
-    [stopWebAudio]
-  );
+    }, SIMULATED_DURATION_MS);
+  }, [stopWebAudio]);
 
   const togglePlayback = useCallback(async () => {
     if (isPlaying) {
       if (audioRef.current && !audioFallbackMode) {
         audioRef.current.pause();
+        audioRef.current.currentTime = 0;
       } else {
-        simBaseOffsetRef.current = currentTime;
         stopWebAudio();
       }
       setIsPlaying(false);
@@ -202,31 +152,18 @@ export function ArtemisSection() {
 
     const audio = audioRef.current;
     if (!audio || audioFallbackMode) {
-      startSimulatedPlayback(currentTime);
+      startSimulatedPlayback();
       return;
     }
 
     try {
+      audio.currentTime = 0;
       await audio.play();
       setIsPlaying(true);
     } catch {
-      startSimulatedPlayback(currentTime);
+      startSimulatedPlayback();
     }
-  }, [isPlaying, audioFallbackMode, currentTime, startSimulatedPlayback, stopWebAudio]);
-
-  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const nextSec = Number(e.target.value);
-    setCurrentTime(nextSec);
-    if (audioRef.current && !audioFallbackMode) {
-      audioRef.current.currentTime = nextSec;
-    } else {
-      simBaseOffsetRef.current = nextSec;
-      simStartWallRef.current = performance.now();
-    }
-  };
-
-  const bars = computeWaveformBarHeights(wavePhase, isPlaying, WAVEFORM_BAR_COUNT);
-  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  }, [isPlaying, audioFallbackMode, startSimulatedPlayback, stopWebAudio]);
 
   return (
     <section
@@ -297,30 +234,19 @@ export function ArtemisSection() {
           <div className="relative z-10 mt-7 grid grid-cols-1 items-center gap-8 sm:mt-8 lg:grid-cols-12 lg:gap-10">
             {/* Frameless 3D Artemis Character Standing Directly Inside the Environment (7 cols) */}
             <div className="flex flex-col items-center lg:col-span-7">
-              {/* Hidden Native Audio Element for User's ./assets/artemis-voice.mp3 */}
+              {/* Hidden Native Audio Element for Azhdar Khan's compressed MP3 voice */}
               <audio
                 ref={audioRef}
                 src={resolvePublicAsset(artemisSection.voiceAudioPath, import.meta.env.BASE_URL)}
-                preload="metadata"
-                onLoadedMetadata={(e) => {
-                  const dur = e.currentTarget.duration;
-                  if (Number.isFinite(dur) && dur > 0) {
-                    setDuration(dur);
-                    setAudioFallbackMode(false);
-                  }
-                }}
-                onTimeUpdate={(e) => {
-                  if (!audioFallbackMode) {
-                    setCurrentTime(e.currentTarget.currentTime);
-                  }
+                preload="auto"
+                onCanPlay={() => {
+                  setAudioFallbackMode(false);
                 }}
                 onEnded={() => {
                   setIsPlaying(false);
-                  setCurrentTime(0);
                 }}
                 onError={() => {
                   setAudioFallbackMode(true);
-                  setDuration(SIMULATED_DURATION_SEC);
                 }}
               />
 
@@ -392,88 +318,18 @@ export function ArtemisSection() {
                 </svg>
               </button>
 
-              {/* Lightweight Ambient Frosted Voice Strip Below Character (No heavy black box, no truncation) */}
-              <div className="glass-subcard mt-2 w-full max-w-xl rounded-2xl px-4 py-3 sm:px-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={togglePlayback}
-                      aria-label={isPlaying ? 'توقف صدا' : 'پخش صدا'}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 active:scale-95"
-                    >
-                      {isPlaying ? (
-                        <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
-                          <rect x="5" y="4" width="3.5" height="12" rx="1" />
-                          <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 translate-x-0.5" aria-hidden="true">
-                          <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
-                        </svg>
-                      )}
-                    </button>
-                    <p className="text-xs leading-6 font-semibold text-slate-700 dark:text-slate-200 sm:text-[13px]">
-                      {isPlaying
-                        ? artemisSection.audioPlayingHint
-                        : artemisSection.audioPromptHint}
-                    </p>
-                  </div>
-
-                  {/* Live 16-Bar Animated Orange Equalizer */}
-                  <div
-                    className="flex h-6 shrink-0 items-end gap-[3px]"
-                    aria-hidden="true"
-                    data-testid="artemis-equalizer"
-                    data-playing={isPlaying ? 'true' : 'false'}
-                  >
-                    {bars.map((heightPct, idx) => (
-                      <span
-                        key={idx}
-                        style={{
-                          height: `${heightPct}%`,
-                        }}
-                        className={`w-[3px] rounded-full transition-[height,opacity] duration-100 ${
-                          isPlaying
-                            ? 'bg-gradient-to-t from-orange-600 via-orange-500 to-amber-300 opacity-100'
-                            : 'bg-orange-500/45 opacity-70 dark:bg-orange-400/50'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Interactive Progress Scrubber & Monospace Timestamp */}
-                <div className="mt-2.5 flex items-center gap-3" dir="ltr">
-                  <span className="font-mono-tech w-11 shrink-0 text-[11px] font-semibold text-orange-600 dark:text-orange-400">
-                    {formatAudioTime(currentTime)}
-                  </span>
-                  <div className="relative flex flex-1 items-center">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 h-[5px] rounded-full bg-slate-900/10 dark:bg-white/15"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-0 h-[5px] rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
-                      style={{ width: `${progressPct}%` }}
-                    />
-                    <input
-                      type="range"
-                      min={0}
-                      max={duration}
-                      step={0.1}
-                      value={Math.min(currentTime, duration)}
-                      onChange={handleSeek}
-                      aria-label="نوار پیمایش زمان صدای اژدر خان"
-                      className="audio-scrubber relative z-10 w-full"
-                    />
-                  </div>
-                  <span className="font-mono-tech w-11 shrink-0 text-right text-[11px] text-slate-500 dark:text-slate-400">
-                    {formatAudioTime(duration)}
-                  </span>
-                </div>
-              </div>
+              {/* Clean Minimal Click-to-Listen Text Hint Only (Zero Box, Zero Scrubber, Zero Play Button) */}
+              <p
+                data-testid="azhdar-voice-status"
+                data-playing={isPlaying ? 'true' : 'false'}
+                className={`mt-1 text-center text-xs leading-6 font-semibold transition-colors duration-300 sm:text-sm ${
+                  isPlaying
+                    ? 'text-orange-600 dark:text-orange-400'
+                    : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {isPlaying ? artemisSection.audioPlayingHint : artemisSection.audioPromptHint}
+              </p>
             </div>
 
             {/* Narrative & Launch Action Column (5 cols) */}

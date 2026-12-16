@@ -151,14 +151,14 @@ export const siteConfig: SiteConfig = {
     // تصویر کاراکتر سه‌بعدی اژدر خان (نسخه سبک برای نمایش فوری + نسخه باکیفیت اصلی در پس‌زمینه)
     environmentImageLitePath: './azhdar-khan-lite.webp',
     environmentImagePath: './azhdar-khan.png',
-    // فایل صوتی خوش‌آمدگویی اژدر خان را در پوشه public با نام azhdar-khan-voice.mp3 قرار دهید
+    // فایل صوتی خوش‌آمدگویی فشرده‌شده اژدر خان در پوشه public
     voiceAudioPath: './azhdar-khan-voice.mp3',
-    audioPromptHint: 'برای شنیدن پیام خوش‌آمدگویی روی کاراکتر اژدر خان کلیک کنید',
-    audioPlayingHint: 'در حال پخش پیام خوش‌آمدگویی صوتی اژدر خان',
-    audioDurationLabel: '۰۰:۴۵',
+    audioPromptHint: 'برای شنیدن صدای اژدر خان روی کاراکتر او کلیک کنید',
+    audioPlayingHint: 'در حال پخش صدای اژدر خان — برای توقف دوباره کلیک کنید',
+    audioDurationLabel: '۰۰:۰۹',
     ctaButtonText: 'ورود به فضای AI و تعامل با اژدر خان',
-    // لینک فعلی سامانه آنلاین هوش مصنوعی اژدر خان (در صورت تغییر دامنه، فقط همین خط را ویرایش کنید):
-    artemisAppUrl: 'https://loli.behradb2besharati89.workers.dev/',
+    // لینک مستقیم سامانه آنلاین هوش مصنوعی اژدر خان:
+    artemisAppUrl: 'https://behradb289.github.io/loli/',
     openInNewTab: true,
     features: [
       { id: 'vrm', label: 'مدل سه‌بعدی تعاملی (3D VRM / WebGL)', icon: 'cube' },
