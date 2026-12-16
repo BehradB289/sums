@@ -330,8 +330,8 @@ export function ArtemisSection() {
                 onClick={togglePlayback}
                 aria-label={
                   isPlaying
-                    ? 'توقف پیام خوش‌آمدگویی صوتی آرتمیس'
-                    : 'پخش پیام خوش‌آمدگویی صوتی آرتمیس با کلیک روی کاراکتر'
+                    ? 'توقف پیام خوش‌آمدگویی صوتی اژدر خان'
+                    : 'پخش پیام خوش‌آمدگویی صوتی اژدر خان با کلیک روی کاراکتر'
                 }
                 aria-pressed={isPlaying}
                 className="group relative flex w-full cursor-pointer flex-col items-center justify-end bg-transparent px-2 pt-2 pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent rounded-3xl"
@@ -352,7 +352,7 @@ export function ArtemisSection() {
                     <ResilientImage
                       src={artemisSection.environmentImageLitePath}
                       hdSrc={artemisSection.environmentImagePath}
-                      alt="کاراکتر سه‌بعدی راهنمای هوش مصنوعی آرتمیس"
+                      alt="کاراکتر سه‌بعدی راهنمای هوش مصنوعی اژدر خان"
                       className="h-full w-full object-contain object-bottom drop-shadow-[0_24px_30px_rgba(234,88,12,0.22)] dark:drop-shadow-[0_26px_38px_rgba(249,115,22,0.34)]"
                       fallback={
                         <ArtemisStageFallback
@@ -465,7 +465,7 @@ export function ArtemisSection() {
                       step={0.1}
                       value={Math.min(currentTime, duration)}
                       onChange={handleSeek}
-                      aria-label="نوار پیمایش زمان صدای آرتمیس"
+                      aria-label="نوار پیمایش زمان صدای اژدر خان"
                       className="audio-scrubber relative z-10 w-full"
                     />
                   </div>

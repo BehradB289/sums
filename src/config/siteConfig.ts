@@ -119,7 +119,7 @@ export const siteConfig: SiteConfig = {
     schoolLogoPath: './complex-logo.png',
     navItems: [
       { id: 'hero', label: 'افتتاحیه' },
-      { id: 'artemis-ai', label: 'هوش مصنوعی آرتمیس' },
+      { id: 'artemis-ai', label: 'هوش مصنوعی اژدر خان' },
       { id: 'projects-portal', label: 'پروژه‌های دانش‌آموزان' },
       { id: 'acknowledgements', label: 'قدردانی و حامیان' },
     ],
@@ -144,20 +144,20 @@ export const siteConfig: SiteConfig = {
     badgeText: 'AI EXHIBITION GUIDE • 3D MODEL',
     titlePrefix: 'نمایشگاه با مدل',
     modelTag: '3D',
-    modelNamePersian: 'آرتمیس',
-    modelNameLatin: 'Artemis',
+    modelNamePersian: 'اژدر خان',
+    modelNameLatin: 'Azhdar Khan',
     description:
-      'آرتمیس دستیار هوشمند و راهنمای سه‌بعدی اختصاصی نمایشگاه پاییزی مجتمع علوم پزشکی شیراز است که با درک طبیعی زبان فارسی، بازدیدکنندگان را در میان غرفه‌های علمی هدایت کرده و به پرسش‌های پژوهشی در لحظه پاسخ می‌دهد.',
-    // تصویر کاراکتر سه‌بعدی آرتمیس (نسخه سبک برای نمایش فوری + نسخه باکیفیت اصلی در پس‌زمینه)
-    environmentImageLitePath: './artemis-character-lite.webp',
-    environmentImagePath: './artemis-character.png',
-    // فایل صوتی خوش‌آمدگویی آرتمیس را در پوشه public با نام artemis-voice.mp3 قرار دهید
-    voiceAudioPath: './artemis-voice.mp3',
-    audioPromptHint: 'برای شنیدن پیام خوش‌آمدگویی روی کاراکتر آرتمیس کلیک کنید',
-    audioPlayingHint: 'در حال پخش پیام خوش‌آمدگویی صوتی آرتمیس',
+      'اژدر خان دستیار هوشمند و راهنمای سه‌بعدی اختصاصی نمایشگاه پاییزی مجتمع علوم پزشکی شیراز است که با درک طبیعی زبان فارسی، بازدیدکنندگان را در میان غرفه‌های علمی هدایت کرده و به پرسش‌های پژوهشی در لحظه پاسخ می‌دهد.',
+    // تصویر کاراکتر سه‌بعدی اژدر خان (نسخه سبک برای نمایش فوری + نسخه باکیفیت اصلی در پس‌زمینه)
+    environmentImageLitePath: './azhdar-khan-lite.webp',
+    environmentImagePath: './azhdar-khan.png',
+    // فایل صوتی خوش‌آمدگویی اژدر خان را در پوشه public با نام azhdar-khan-voice.mp3 قرار دهید
+    voiceAudioPath: './azhdar-khan-voice.mp3',
+    audioPromptHint: 'برای شنیدن پیام خوش‌آمدگویی روی کاراکتر اژدر خان کلیک کنید',
+    audioPlayingHint: 'در حال پخش پیام خوش‌آمدگویی صوتی اژدر خان',
     audioDurationLabel: '۰۰:۴۵',
-    ctaButtonText: 'ورود به فضای AI و تعامل با آرتمیس',
-    // لینک فعلی سامانه آنلاین هوش مصنوعی آرتمیس (در صورت تغییر دامنه، فقط همین خط را ویرایش کنید):
+    ctaButtonText: 'ورود به فضای AI و تعامل با اژدر خان',
+    // لینک فعلی سامانه آنلاین هوش مصنوعی اژدر خان (در صورت تغییر دامنه، فقط همین خط را ویرایش کنید):
     artemisAppUrl: 'https://loli.behradb2besharati89.workers.dev/',
     openInNewTab: true,
     features: [
@@ -263,7 +263,7 @@ export const siteConfig: SiteConfig = {
           roleTitle: 'تیم طراحی، توسعه و زیرساخت فنی',
           badgeLabel: 'مهندسی وب و هوش مصنوعی',
           people: [
-            { name: 'تیم توسعه سکوی نمایشگاه و آرتمیس', subtitle: 'طراحی رابط کاربری، مدل سه‌بعدی و استقرار' },
+            { name: 'تیم توسعه سکوی نمایشگاه و اژدر خان', subtitle: 'طراحی رابط کاربری، مدل سه‌بعدی و استقرار' },
             { name: 'تیم مستندسازی و رسانه مجتمع', subtitle: 'ثبت آثار و تولید محتوای دیجیتال' },
           ],
         },
