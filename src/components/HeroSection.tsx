@@ -77,7 +77,7 @@ export function HeroSection({ onNavigateSection }: HeroSectionProps) {
 
           {/* Complex Emblem Medallion + Official Name */}
           <div className="mt-4 flex flex-col items-start gap-3 sm:mt-5 sm:flex-row sm:items-center sm:gap-4">
-            <div className="flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-orange-500/30 bg-white/95 p-1 shadow-[0_12px_28px_-10px_rgba(249,115,22,0.38)] ring-1 ring-orange-500/15 dark:bg-white/95 sm:h-24 sm:w-24 sm:rounded-3xl">
+            <div className="flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-orange-500/30 bg-white/95 p-1 shadow-[0_12px_28px_-10px_rgba(249,115,22,0.38)] ring-1 ring-orange-500/15 dark:bg-black sm:h-24 sm:w-24 sm:rounded-3xl">
               <ResilientImage
                 src={siteConfig.header.schoolLogoPath}
                 alt={siteConfig.hero.schoolName}
@@ -90,7 +90,7 @@ export function HeroSection({ onNavigateSection }: HeroSectionProps) {
                 {siteConfig.hero.schoolName}
               </span>
               <span className="mt-1 text-[clamp(11.5px,3.1vw,14px)] leading-relaxed font-medium text-slate-500 dark:text-slate-400">
-                دبیرخانه دائمی رویدادهای علمی و پژوهشی مجتمع
+                از کودکستان تا دبیرستان • دبیرخانه رویدادهای پژوهشی مجتمع
               </span>
             </div>
           </div>

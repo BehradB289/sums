@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { siteConfig } from '../config/siteConfig';
-import { computeWaveformBarHeights, formatAudioTime } from '../utils/exhibitionUtils';
+import {
+  computeWaveformBarHeights,
+  formatAudioTime,
+  resolvePublicAsset,
+} from '../utils/exhibitionUtils';
 import { ArtemisStageFallback, ResilientImage } from './ProceduralVisuals';
 import { RevealSection } from './RevealSection';
 
@@ -296,7 +300,7 @@ export function ArtemisSection() {
               {/* Hidden Native Audio Element for User's ./assets/artemis-voice.mp3 */}
               <audio
                 ref={audioRef}
-                src={artemisSection.voiceAudioPath}
+                src={resolvePublicAsset(artemisSection.voiceAudioPath, import.meta.env.BASE_URL)}
                 preload="metadata"
                 onLoadedMetadata={(e) => {
                   const dur = e.currentTarget.duration;

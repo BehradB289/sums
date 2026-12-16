@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { resolvePublicAsset } from '../utils/exhibitionUtils';
 
 interface ResilientImageProps {
   src: string;
@@ -15,13 +16,14 @@ interface ResilientImageProps {
 export function ResilientImage({ src, alt, className = '', fallback }: ResilientImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [errored, setErrored] = useState(false);
+  const resolvedSrc = resolvePublicAsset(src, import.meta.env.BASE_URL);
 
   return (
     <div className="relative h-full w-full overflow-hidden">
       {(!loaded || errored) && <div className="h-full w-full">{fallback}</div>}
       {!errored && (
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}

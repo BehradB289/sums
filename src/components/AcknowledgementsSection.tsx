@@ -148,7 +148,7 @@ export function AcknowledgementsSection({ onBackToTop }: AcknowledgementsSection
                   <div
                     className={`flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28 ${
                       isSchoolSeal
-                        ? 'border border-orange-500/30 bg-white/95 p-1.5 shadow-md shadow-orange-500/12'
+                        ? 'border border-orange-500/30 bg-white/95 p-1.5 shadow-md shadow-orange-500/12 dark:bg-black'
                         : ''
                     }`}
                   >

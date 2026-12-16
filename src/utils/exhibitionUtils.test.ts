@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildHeadlineWords,
+  computePreloadProgress,
   computeTiltTransform,
   computeWaveformBarHeights,
   formatAudioTime,
+  resolvePublicAsset,
   resolveThemePreference,
   toPersianDigits,
 } from './exhibitionUtils';
@@ -79,4 +81,20 @@ test('buildHeadlineWords marks multi-word Persian highlighted phrases accurately
   assert.equal(words[9].highlighted, true);
   assert.equal(words[10].text, 'پژوهش');
   assert.equal(words[10].highlighted, true);
+});
+
+test('resolvePublicAsset resolves relative public assets across GitHub Pages and local bases', () => {
+  assert.equal(resolvePublicAsset('./complex-logo.png', '/sums/'), '/sums/complex-logo.png');
+  assert.equal(resolvePublicAsset('./campus-autumn.jpeg', './'), './campus-autumn.jpeg');
+  assert.equal(resolvePublicAsset('/artemis-character.png', '/sums'), '/sums/artemis-character.png');
+  assert.equal(resolvePublicAsset('https://example.com/a.png', '/sums/'), 'https://example.com/a.png');
+});
+
+test('computePreloadProgress computes bounded 0..100 percentages cleanly', () => {
+  assert.equal(computePreloadProgress(0, 4), 0);
+  assert.equal(computePreloadProgress(2, 4), 50);
+  assert.equal(computePreloadProgress(3, 4), 75);
+  assert.equal(computePreloadProgress(4, 4), 100);
+  assert.equal(computePreloadProgress(9, 4), 100);
+  assert.equal(computePreloadProgress(0, 0), 100);
 });

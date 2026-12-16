@@ -4,6 +4,7 @@ import { ArtemisSection } from './components/ArtemisSection';
 import { GlassBackground } from './components/GlassBackground';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { PagePreloader } from './components/PagePreloader';
 import { ProjectsPortalSection } from './components/ProjectsPortalSection';
 import { siteConfig } from './config/siteConfig';
 import {
@@ -93,6 +94,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen text-slate-900 selection:bg-orange-500/20 selection:text-orange-900 dark:text-slate-100 dark:selection:bg-orange-500/30 dark:selection:text-orange-100">
+      <PagePreloader theme={theme} />
       <GlassBackground />
 
       <Header

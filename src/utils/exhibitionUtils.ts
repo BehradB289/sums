@@ -135,3 +135,35 @@ export function buildHeadlineWords(
     index,
   }));
 }
+
+/**
+ * Resolves a relative public asset path (e.g. './complex-logo.png') against Vite's BASE_URL
+ * so assets work reliably across GitHub Pages subpaths ('/sums/'), root domains ('/'),
+ * and relative static builds ('./'). External URLs pass through unchanged.
+ */
+export function resolvePublicAsset(assetPath: string, baseUrl = './'): string {
+  const trimmed = assetPath.trim();
+  if (!trimmed) return '';
+  if (/^(https?:|data:|blob:|mailto:|tel:|#)/i.test(trimmed)) {
+    return trimmed;
+  }
+
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const cleanAsset = trimmed.replace(/^\.\//, '').replace(/^\/+/, '');
+  return `${normalizedBase}${cleanAsset}`;
+}
+
+/**
+ * Computes a bounded integer progress percentage (0..100) for the page asset preloader.
+ */
+export function computePreloadProgress(loadedCount: number, totalCount: number): number {
+  if (!Number.isFinite(totalCount) || totalCount <= 0) {
+    return 100;
+  }
+  if (!Number.isFinite(loadedCount) || loadedCount <= 0) {
+    return 0;
+  }
+  const ratio = Math.min(1, Math.max(0, loadedCount / totalCount));
+  return Math.round(ratio * 100);
+}
+

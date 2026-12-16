@@ -56,7 +56,7 @@ export function Header({
           onClick={(e) => handleLinkClick(e, 'hero')}
           className="group flex shrink-0 items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#050507] sm:gap-3"
         >
-          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-orange-500/30 bg-white/95 shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-13 sm:w-13">
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-orange-500/30 bg-white/95 shadow-sm transition-transform duration-300 group-hover:scale-105 dark:bg-black sm:h-13 sm:w-13">
             <ResilientImage
               src={siteConfig.header.schoolLogoPath}
               alt={siteConfig.header.siteTitle}
