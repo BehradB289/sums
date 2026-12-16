@@ -1,34 +1,104 @@
-import React, { useState } from 'react';
-import { resolvePublicAsset } from '../utils/exhibitionUtils';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  resolvePublicAsset,
+  shouldUpgradeToHighRes,
+  type NetworkConnectionLike,
+} from '../utils/exhibitionUtils';
 
 interface ResilientImageProps {
   src: string;
+  hdSrc?: string;
   alt: string;
   className?: string;
   fallback: React.ReactNode;
 }
 
 /**
- * Renders an <img> with zero broken-frame flash: the procedural fallback sits
- * cleanly underneath until the real image confirms load, and permanently takes
- * over if the local asset has not yet been placed on disk.
+ * Renders an <img> with zero broken-frame flash and progressive HD upgrade:
+ * 1. Displays the ultra-lightweight `src` immediately (already preloaded in cache).
+ * 2. On healthy internet connections, silently fetches and decodes `hdSrc` in the
+ *    background and swaps it in seamlessly in a single frame with zero flicker.
  */
-export function ResilientImage({ src, alt, className = '', fallback }: ResilientImageProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [errored, setErrored] = useState(false);
-  const resolvedSrc = resolvePublicAsset(src, import.meta.env.BASE_URL);
+export function ResilientImage({
+  src,
+  hdSrc,
+  alt,
+  className = '',
+  fallback,
+}: ResilientImageProps) {
+  const resolvedLiteSrc = resolvePublicAsset(src, import.meta.env.BASE_URL);
+  const resolvedHdSrc = hdSrc ? resolvePublicAsset(hdSrc, import.meta.env.BASE_URL) : '';
+
+  const [activeSrc, setActiveSrc] = useState<string>(resolvedLiteSrc);
+  const [loaded, setLoaded] = useState<boolean>(false);
+  const [errored, setErrored] = useState<boolean>(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // Sync if props change and detect already-cached instant load
+  useEffect(() => {
+    setActiveSrc(resolvedLiteSrc);
+    setErrored(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [resolvedLiteSrc]);
+
+  // Silently upgrade from lite image to full-resolution original in the background
+  useEffect(() => {
+    if (!loaded || !resolvedHdSrc || resolvedHdSrc === resolvedLiteSrc) return;
+
+    const nav = navigator as Navigator & { connection?: NetworkConnectionLike };
+    if (!shouldUpgradeToHighRes(nav.connection)) {
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      const hdImage = new Image();
+      const applyUpgrade = () => {
+        if (!cancelled) {
+          setActiveSrc(resolvedHdSrc);
+        }
+      };
+
+      hdImage.onload = () => {
+        if (typeof hdImage.decode === 'function') {
+          hdImage.decode().then(applyUpgrade).catch(applyUpgrade);
+        } else {
+          applyUpgrade();
+        }
+      };
+      hdImage.src = resolvedHdSrc;
+    }, 900);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [loaded, resolvedHdSrc, resolvedLiteSrc]);
 
   return (
     <div className="relative h-full w-full overflow-hidden">
       {(!loaded || errored) && <div className="h-full w-full">{fallback}</div>}
       {!errored && (
         <img
-          src={resolvedSrc}
+          ref={imgRef}
+          src={activeSrc}
           alt={alt}
+          loading="eager"
+          decoding="async"
           referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}
-          onError={() => setErrored(true)}
-          className={`${className} transition-opacity duration-500 ${
+          onError={() => {
+            // If HD somehow failed, safely stay on lite; if lite failed, show procedural fallback
+            if (activeSrc !== resolvedLiteSrc) {
+              setActiveSrc(resolvedLiteSrc);
+            } else {
+              setErrored(true);
+            }
+          }}
+          className={`${className} transition-opacity duration-300 ${
             loaded ? 'opacity-100' : 'pointer-events-none absolute inset-0 opacity-0'
           }`}
         />

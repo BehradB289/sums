@@ -79,7 +79,8 @@ export function HeroSection({ onNavigateSection }: HeroSectionProps) {
           <div className="mt-4 flex flex-col items-start gap-3 sm:mt-5 sm:flex-row sm:items-center sm:gap-4">
             <div className="flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-orange-500/30 bg-white/95 p-1 shadow-[0_12px_28px_-10px_rgba(249,115,22,0.38)] ring-1 ring-orange-500/15 dark:bg-black sm:h-24 sm:w-24 sm:rounded-3xl">
               <ResilientImage
-                src={siteConfig.header.schoolLogoPath}
+                src={siteConfig.header.schoolLogoLitePath}
+                hdSrc={siteConfig.header.schoolLogoPath}
                 alt={siteConfig.hero.schoolName}
                 className="h-full w-full object-contain"
                 fallback={<SchoolEmblemFallback size="md" />}
@@ -181,7 +182,8 @@ export function HeroSection({ onNavigateSection }: HeroSectionProps) {
             {/* Inner Framed Photo Viewport */}
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-orange-500/20 bg-orange-50/40 dark:bg-zinc-950 sm:rounded-[20px]">
               <ResilientImage
-                src={siteConfig.hero.schoolPhotoPath}
+                src={siteConfig.hero.schoolPhotoLitePath}
+                hdSrc={siteConfig.hero.schoolPhotoPath}
                 alt={siteConfig.hero.schoolPhotoCaption}
                 className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 fallback={

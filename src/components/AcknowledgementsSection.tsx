@@ -97,6 +97,41 @@ export function AcknowledgementsSection({ onBackToTop }: AcknowledgementsSection
           </p>
         </div>
 
+        {/* Presentation Draft Notice Banner (easily disabled in siteConfig once official credits are approved) */}
+        {acknowledgements.draftNotice.enabled && (
+          <div
+            role="note"
+            className="mx-auto mt-6 max-w-3xl rounded-2xl border border-amber-500/35 bg-amber-50/85 px-4 py-3.5 text-right shadow-sm backdrop-blur-md dark:border-amber-400/30 dark:bg-amber-500/10 sm:px-5 sm:py-4"
+          >
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <circle cx="10" cy="10" r="8" />
+                  <path d="M10 6.5V10.5" />
+                  <circle cx="10" cy="13.5" r="0.6" fill="currentColor" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-amber-900 dark:text-amber-200 sm:text-sm">
+                  {acknowledgements.draftNotice.badge}
+                </p>
+                <p className="mt-1 text-xs leading-7 font-medium text-amber-900/85 dark:text-amber-100/85 sm:text-[13px]">
+                  {acknowledgements.draftNotice.text}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {acknowledgements.groups.map((group) => (
             <article
@@ -153,7 +188,8 @@ export function AcknowledgementsSection({ onBackToTop }: AcknowledgementsSection
                     }`}
                   >
                     <ResilientImage
-                      src={logo.logoPath}
+                      src={logo.logoLitePath ?? logo.logoPath}
+                      hdSrc={logo.logoLitePath ? logo.logoPath : undefined}
                       alt={logo.name}
                       className="h-full w-full object-contain"
                       fallback={<InstitutionalCrestFallback index={idx} />}

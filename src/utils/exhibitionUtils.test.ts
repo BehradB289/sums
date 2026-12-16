@@ -8,6 +8,7 @@ import {
   formatAudioTime,
   resolvePublicAsset,
   resolveThemePreference,
+  shouldUpgradeToHighRes,
   toPersianDigits,
 } from './exhibitionUtils';
 
@@ -97,4 +98,13 @@ test('computePreloadProgress computes bounded 0..100 percentages cleanly', () =>
   assert.equal(computePreloadProgress(4, 4), 100);
   assert.equal(computePreloadProgress(9, 4), 100);
   assert.equal(computePreloadProgress(0, 0), 100);
+});
+
+test('shouldUpgradeToHighRes upgrades on fast connections and skips saveData or 2g', () => {
+  assert.equal(shouldUpgradeToHighRes(undefined), true);
+  assert.equal(shouldUpgradeToHighRes({ effectiveType: '4g', saveData: false }), true);
+  assert.equal(shouldUpgradeToHighRes({ effectiveType: '3g', saveData: false }), true);
+  assert.equal(shouldUpgradeToHighRes({ effectiveType: '4g', saveData: true }), false);
+  assert.equal(shouldUpgradeToHighRes({ effectiveType: '2g', saveData: false }), false);
+  assert.equal(shouldUpgradeToHighRes({ effectiveType: 'slow-2g', saveData: false }), false);
 });

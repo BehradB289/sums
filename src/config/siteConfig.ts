@@ -22,22 +22,21 @@ export interface InstitutionalLogo {
   id: string;
   name: string;
   department: string;
-  logoPath: string; // مثال: './assets/logos/sums.png'
+  logoPath: string;
+  logoLitePath?: string;
   websiteUrl?: string;
 }
 
-export interface ProjectHighlightPreview {
+export interface VitrinHighlight {
   id: string;
   title: string;
-  category: string;
-  studentTeam: string;
-  statusLabel: string;
-  summary?: string;
+  subtitle: string;
 }
 
 export interface SiteConfig {
   header: {
     siteTitle: string;
+    schoolLogoLitePath: string;
     schoolLogoPath: string;
     navItems: { id: string; label: string }[];
   };
@@ -47,6 +46,7 @@ export interface SiteConfig {
     animatedSubtitle: string;
     highlightedPhrases: string[];
     description: string;
+    schoolPhotoLitePath: string;
     schoolPhotoPath: string;
     schoolPhotoCaption: string;
     primaryCtaText: string;
@@ -59,6 +59,7 @@ export interface SiteConfig {
     modelNamePersian: string;
     modelNameLatin: string;
     description: string;
+    environmentImageLitePath: string;
     environmentImagePath: string;
     voiceAudioPath: string;
     audioPromptHint: string;
@@ -77,7 +78,9 @@ export interface SiteConfig {
     ctaButtonText: string;
     projectsPortalUrl: string;
     openInNewTab: boolean;
-    previewCards: ProjectHighlightPreview[];
+    vitrinCardTitle: string;
+    vitrinCardDescription: string;
+    vitrinHighlights: VitrinHighlight[];
   };
   closingSection: {
     quoteCard: {
@@ -90,6 +93,11 @@ export interface SiteConfig {
     acknowledgements: {
       sectionTitle: string;
       sectionSubtitle: string;
+      draftNotice: {
+        enabled: boolean;
+        badge: string;
+        text: string;
+      };
       groups: AcknowledgementGroup[];
     };
     institutionalLogos: {
@@ -106,7 +114,8 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   header: {
     siteTitle: 'نمایشگاه پاییزی علوم پزشکی شیراز',
-    // لوگوی نارنجی‌شده مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز (در پوشه public)
+    // نسخه کم‌حجم برای بارگذاری فوری + نسخه اصلی باکیفیت که در پس‌زمینه جایگزین می‌شود (در پوشه public)
+    schoolLogoLitePath: './complex-logo-lite.webp',
     schoolLogoPath: './complex-logo.png',
     navItems: [
       { id: 'hero', label: 'افتتاحیه' },
@@ -123,7 +132,8 @@ export const siteConfig: SiteConfig = {
     highlightedPhrases: ['نمایشگاه فصلی پژوهشی', 'هفته پژوهش'],
     description:
       'محفل ارائه دستاوردهای علمی، خلاقیت‌ها و پژوهش‌های اصیل دانش‌آموزان مجتمع از کودکستان تا دبیرستان؛ همراه با تجربه تعاملی راهنمای هوشمند سه‌بعدی و ویترین زنده پروژه‌ها.',
-    // تصویر پاییزی مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز (در پوشه public)
+    // تصویر پاییزی مجتمع (نسخه سبک برای نمایش فوری + نسخه باکیفیت اصلی در پس‌زمینه)
+    schoolPhotoLitePath: './campus-autumn-lite.jpg',
     schoolPhotoPath: './campus-autumn.jpeg',
     schoolPhotoCaption: 'مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز',
     primaryCtaText: 'ورود به فضای نمایشگاه',
@@ -138,7 +148,8 @@ export const siteConfig: SiteConfig = {
     modelNameLatin: 'Artemis',
     description:
       'آرتمیس دستیار هوشمند و راهنمای سه‌بعدی اختصاصی نمایشگاه پاییزی مجتمع علوم پزشکی شیراز است که با درک طبیعی زبان فارسی، بازدیدکنندگان را در میان غرفه‌های علمی هدایت کرده و به پرسش‌های پژوهشی در لحظه پاسخ می‌دهد.',
-    // تصویر کاراکتر سه‌بعدی آرتمیس در پوشه public (با کلیک مستقیم روی کاراکتر، پیام خوش‌آمدگویی صوتی پخش می‌شود)
+    // تصویر کاراکتر سه‌بعدی آرتمیس (نسخه سبک برای نمایش فوری + نسخه باکیفیت اصلی در پس‌زمینه)
+    environmentImageLitePath: './artemis-character-lite.webp',
     environmentImagePath: './artemis-character.png',
     // فایل صوتی خوش‌آمدگویی آرتمیس را در پوشه public با نام artemis-voice.mp3 قرار دهید
     voiceAudioPath: './artemis-voice.mp3',
@@ -146,8 +157,8 @@ export const siteConfig: SiteConfig = {
     audioPlayingHint: 'در حال پخش پیام خوش‌آمدگویی صوتی آرتمیس',
     audioDurationLabel: '۰۰:۴۵',
     ctaButtonText: 'ورود به فضای AI و تعامل با آرتمیس',
-    // لینک مستقیم سامانه آنلاین هوش مصنوعی آرتمیس خود را اینجا جایگذاری کنید:
-    artemisAppUrl: 'https://example.com/artemis',
+    // لینک فعلی سامانه آنلاین هوش مصنوعی آرتمیس (در صورت تغییر دامنه، فقط همین خط را ویرایش کنید):
+    artemisAppUrl: 'https://loli.behradb2besharati89.workers.dev/',
     openInNewTab: true,
     features: [
       { id: 'vrm', label: 'مدل سه‌بعدی تعاملی (3D VRM / WebGL)', icon: 'cube' },
@@ -157,17 +168,35 @@ export const siteConfig: SiteConfig = {
   },
 
   projectsSection: {
-    badgeText: 'SEASONAL RESEARCH EXHIBITION • LIVE REPOSITORY',
-    title: 'نمایشگاه فصلی و پروژه‌های دانش‌آموزان',
+    badgeText: 'SEASONAL RESEARCH EXHIBITION • ONLINE VITRIN',
+    title: 'نمایشگاه فصلی و ویترین پروژه‌های دانش‌آموزان',
     description:
-      'پژوهش‌های آزمایشگاهی، سامانه‌های مهندسی نرم‌افزار، طرح‌های سلامت دیجیتال و نوآوری‌های بین‌رشته‌ای دانش‌آموزان مجتمع پس از داوری علمی، یکی پس از دیگری روی سکوی تعاملی نمایشگاه منتشر و در دسترس بازدیدکنندگان قرار می‌گیرند.',
-    livePushBadge: 'آماده انتشار آثار برگزیده',
-    ctaButtonText: 'ورود به محیط تعاملی نمایشگاه و مشاهده پروژه‌ها',
-    // لینک ویترین یا مخزن نمایشگاه پروژه‌های دانش‌آموزان را اینجا جایگذاری کنید:
-    projectsPortalUrl: './vitrin/index.html',
-    openInNewTab: false,
-    // لیست پروژه‌ها فعلاً خالی گذاشته شده است؛ هر زمان پروژه‌های واقعی آماده شد به این آرایه اضافه کنید:
-    previewCards: [],
+      'تمامی آثار پژوهشی، دست‌ساخته‌های خلاقانه، پژوهش‌های آزمایشگاهی و طرح‌های نوآورانه دانش‌آموزان مجتمع در تمامی مقاطع از کودکستان تا دبیرستان، به‌صورت متمرکز در سامانه اختصاصی «ویترین نمایشگاه» گردآوری و منتشر می‌شوند تا بازدیدکنندگان، خانواده‌ها و داوران بتوانند هر اثر را با جزئیات کامل مرور کنند.',
+    livePushBadge: 'متصل به سامانه زنده ویترین نمایشگاه',
+    ctaButtonText: 'ورود به ویترین آنلاین پروژه‌های دانش‌آموزان',
+    // لینک مستقیم سامانه ویترین نمایشگاه پروژه‌های دانش‌آموزان:
+    projectsPortalUrl: 'https://behradb289.github.io/vetren/',
+    openInNewTab: true,
+    vitrinCardTitle: 'دروازه اختصاصی مشاهده آثار پژوهشی مجتمع',
+    vitrinCardDescription:
+      'برای حفظ نظم، سرعت دسترسی و نمایش استاندارد مستندات هر طرح، فهرست کامل آثار دانش‌آموزان مستقیماً در محیط تعاملی ویترین میزبانی می‌شود.',
+    vitrinHighlights: [
+      {
+        id: 'vh-levels',
+        title: 'پوشش تمامی مقاطع مجتمع',
+        subtitle: 'از ایده‌های خلاقانه کودکستان و دبستان تا پژوهش‌های تخصصی دبیرستان',
+      },
+      {
+        id: 'vh-media',
+        title: 'نمایش کامل مستندات هر اثر',
+        subtitle: 'مرور تصاویر، توضیحات علمی، اسامی پژوهشگران و نتایج هر پروژه',
+      },
+      {
+        id: 'vh-live',
+        title: 'به‌روزرسانی پیوسته در طول هفته پژوهش',
+        subtitle: 'افزوده شدن تدریجی طرح‌های برگزیده هم‌زمان با داوری آثار',
+      },
+    ],
   },
 
   closingSection: {
@@ -184,7 +213,13 @@ export const siteConfig: SiteConfig = {
     acknowledgements: {
       sectionTitle: 'سپاس و قدردانی از همراهان نمایشگاه',
       sectionSubtitle:
-        'برپایی این رویداد پژوهشی در سطح مجتمع، حاصل همدلی، هدایت علمی و تلاش شبانه‌روزی مدیران، اساتید، داوران و دانش‌آموزان پرتلاش است.',
+        'برپایی این رویداد پژوهشی در سطح مجتمع، حاصل همدلی، هدایت علمی و تلاش شبانه‌روزی مدیران، مربیان، معلمان، داوران و دانش‌آموزان پرتلاش است.',
+      // پس از دریافت متن‌ها و اسامی رسمی تأییدشده از مدیریت مجتمع، enabled را false کنید:
+      draftNotice: {
+        enabled: true,
+        badge: 'نسخه پیش‌نمایش و نمونه موقت',
+        text: 'اسامی و متن‌های این بخش در حال حاضر به‌صورت آزمایشی و نمونه جهت ارائه پیش‌نمایش به مجتمع قرار گرفته‌اند؛ پس از تأیید نهایی مدیریت و دریافت فهرست رسمی تقدیرنامه‌ها، متون اصلی در این قسمت جایگزین خواهند شد.',
+      },
       // برای افزودن نقش یا فرد جدید، کافی است یک مورد تازه به آرایه زیر اضافه کنید:
       groups: [
         {
@@ -255,6 +290,7 @@ export const siteConfig: SiteConfig = {
           id: 'logo-school',
           name: 'مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز',
           department: 'میزبان نمایشگاه پاییزی',
+          logoLitePath: './complex-logo-lite.webp',
           logoPath: './complex-logo.png',
         },
         {

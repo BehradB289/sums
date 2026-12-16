@@ -28,13 +28,13 @@ export function PagePreloader({ theme }: PagePreloaderProps) {
     const forcePreview = params.get('previewLoader') === '1';
 
     const assetPaths = [
-      siteConfig.header.schoolLogoPath,
-      siteConfig.hero.schoolPhotoPath,
-      siteConfig.artemisSection.environmentImagePath,
+      siteConfig.header.schoolLogoLitePath,
+      siteConfig.hero.schoolPhotoLitePath,
+      siteConfig.artemisSection.environmentImageLitePath,
     ].map((path) => resolvePublicAsset(path, import.meta.env.BASE_URL));
 
-    // Total tasks = critical images + webfont readiness
-    const totalTasks = assetPaths.length + 1;
+    // Total tasks = 3 lightweight critical images (~276 KB combined)
+    const totalTasks = assetPaths.length;
     let completedTasks = 0;
     let finished = false;
     let fadeTimer: number | null = null;
@@ -50,8 +50,8 @@ export function PagePreloader({ theme }: PagePreloaderProps) {
         setIsFadingOut(true);
         unmountTimer = window.setTimeout(() => {
           setIsMounted(false);
-        }, 420);
-      }, 220);
+        }, 380);
+      }, 180);
     };
 
     const markTaskComplete = () => {
@@ -63,7 +63,7 @@ export function PagePreloader({ theme }: PagePreloaderProps) {
       }
     };
 
-    // Preload and decode every critical exhibition image in the background
+    // Preload and decode every lightweight image so every <img> is 100% ready at reveal
     const imageCleanups: Array<() => void> = [];
     assetPaths.forEach((src) => {
       const img = new Image();
@@ -91,26 +91,11 @@ export function PagePreloader({ theme }: PagePreloaderProps) {
       });
     });
 
-    // Wait for Persian webfonts (with quick 2.5s cap so slow font CDNs never stall reveal)
-    let fontSettled = false;
-    const settleFonts = () => {
-      if (fontSettled) return;
-      fontSettled = true;
-      markTaskComplete();
-    };
-    const fontFallbackTimer = window.setTimeout(settleFonts, 2500);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(settleFonts).catch(settleFonts);
-    } else {
-      settleFonts();
-    }
-
-    // Hard safety net (10s max) so no visitor is ever stuck if offline
-    const hardTimeout = window.setTimeout(finishPreload, 10000);
+    // Generous 20s offline safety net (lite images are only ~276 KB total so they load fast)
+    const hardTimeout = window.setTimeout(finishPreload, 20000);
 
     return () => {
       imageCleanups.forEach((cleanup) => cleanup());
-      window.clearTimeout(fontFallbackTimer);
       window.clearTimeout(hardTimeout);
       if (fadeTimer !== null) window.clearTimeout(fadeTimer);
       if (unmountTimer !== null) window.clearTimeout(unmountTimer);

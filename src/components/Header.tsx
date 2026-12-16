@@ -58,7 +58,8 @@ export function Header({
         >
           <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-orange-500/30 bg-white/95 shadow-sm transition-transform duration-300 group-hover:scale-105 dark:bg-black sm:h-13 sm:w-13">
             <ResilientImage
-              src={siteConfig.header.schoolLogoPath}
+              src={siteConfig.header.schoolLogoLitePath}
+              hdSrc={siteConfig.header.schoolLogoPath}
               alt={siteConfig.header.siteTitle}
               className="h-full w-full object-contain p-0.5"
               fallback={<SchoolEmblemFallback size="sm" />}

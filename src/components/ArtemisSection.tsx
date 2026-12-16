@@ -350,7 +350,8 @@ export function ArtemisSection() {
                 <div className="relative z-10 flex h-[300px] w-full max-w-[340px] items-end justify-center transition-transform duration-500 group-hover:scale-[1.035] sm:h-[360px] sm:max-w-[400px] lg:h-[400px]">
                   <div className="animate-artemis-float h-full w-full">
                     <ResilientImage
-                      src={artemisSection.environmentImagePath}
+                      src={artemisSection.environmentImageLitePath}
+                      hdSrc={artemisSection.environmentImagePath}
                       alt="کاراکتر سه‌بعدی راهنمای هوش مصنوعی آرتمیس"
                       className="h-full w-full object-contain object-bottom drop-shadow-[0_24px_30px_rgba(234,88,12,0.22)] dark:drop-shadow-[0_26px_38px_rgba(249,115,22,0.34)]"
                       fallback={

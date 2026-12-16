@@ -167,3 +167,29 @@ export function computePreloadProgress(loadedCount: number, totalCount: number):
   return Math.round(ratio * 100);
 }
 
+export interface NetworkConnectionLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+/**
+ * Determines whether the visitor's connection is healthy enough to silently
+ * download and swap in full-resolution HD images after lightweight versions render.
+ */
+export function shouldUpgradeToHighRes(
+  connection?: NetworkConnectionLike | null
+): boolean {
+  if (!connection) {
+    return true;
+  }
+  if (connection.saveData) {
+    return false;
+  }
+  const type = (connection.effectiveType || '').toLowerCase();
+  if (type === 'slow-2g' || type === '2g') {
+    return false;
+  }
+  return true;
+}
+
+
