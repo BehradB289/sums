@@ -148,7 +148,8 @@ export function resolvePublicAsset(assetPath: string, baseUrl = './'): string {
     return trimmed;
   }
 
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const safeBase = baseUrl && baseUrl.trim() ? baseUrl.trim() : './';
+  const normalizedBase = safeBase.endsWith('/') ? safeBase : `${safeBase}/`;
   const cleanAsset = trimmed.replace(/^\.\//, '').replace(/^\/+/, '');
   return `${normalizedBase}${cleanAsset}`;
 }

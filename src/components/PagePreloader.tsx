@@ -23,6 +23,12 @@ export function PagePreloader({ theme }: PagePreloaderProps) {
   const [isMounted, setIsMounted] = useState<boolean>(true);
 
   useEffect(() => {
+    // Seamlessly remove the instant inline HTML boot loader once React's preloader is mounted
+    const initialBoot = document.getElementById('initial-boot-loader');
+    if (initialBoot) {
+      initialBoot.remove();
+    }
+
     // Allow instant inspection of the loading screen via ?previewLoader=1 if ever needed
     const params = new URLSearchParams(window.location.search);
     const forcePreview = params.get('previewLoader') === '1';

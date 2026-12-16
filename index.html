@@ -21,18 +21,32 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F97316'/%3E%3Cstop offset='100%25' stop-color='%23EA580C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14L48 23V41L32 50L16 41V23L32 14Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='white'/%3E%3C/svg%3E"
     />
-    <!-- Preconnect & CDN fallbacks for Vazirmatn (Persian), Plus Jakarta Sans (Latin), and JetBrains Mono -->
+    <!-- Non-blocking CDN font loading so slow/filtered networks NEVER freeze on a blank white screen -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      media="print"
+      onload="this.media='all'"
     />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
     <!-- Early theme hydration script to prevent dark/light flash while defaulting to luminous light mode -->
     <script>
       (function () {
@@ -46,10 +60,61 @@
         } catch (e) {}
       })();
     </script>
+    <!-- Instant zero-dependency boot loader CSS so the screen is NEVER blank white while JS downloads -->
+    <style>
+      #initial-boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #fffbf7;
+        color: #0f172a;
+        font-family: Vazirmatn, Tahoma, system-ui, sans-serif;
+        text-align: center;
+      }
+      html.dark #initial-boot-loader {
+        background: #050507;
+        color: #f8fafc;
+      }
+      #initial-boot-loader .boot-ring {
+        width: 72px;
+        height: 72px;
+        border-radius: 9999px;
+        border: 3px solid rgba(249, 115, 22, 0.2);
+        border-top-color: #f97316;
+        animation: bootSpin 1s linear infinite;
+      }
+      #initial-boot-loader .boot-title {
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: 800;
+      }
+      #initial-boot-loader .boot-sub {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #64748b;
+      }
+      html.dark #initial-boot-loader .boot-sub {
+        color: #94a3b8;
+      }
+      @keyframes bootSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="initial-boot-loader" role="status" aria-live="polite">
+      <div class="boot-ring" aria-hidden="true"></div>
+      <div class="boot-title">نمایشگاه پاییزی علوم پزشکی شیراز</div>
+      <div class="boot-sub">در حال بارگذاری فضای نمایشگاه</div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
