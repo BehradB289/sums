@@ -1,0 +1,394 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Offline-First Downloadable Font Declarations
+   Drop Vazirmatn[wght].woff2 & PlusJakartaSans[wght].woff2 into public/fonts/
+   for 100% offline/intranet rendering; CDN stylesheets in index.html act as
+   seamless automatic fallbacks.
+   ========================================================================== */
+@font-face {
+  font-family: "Vazirmatn Local";
+  src: url("./fonts/Vazirmatn[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Local";
+  src: url("./fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Dual-Theme Design Tokens (Default Luminous Light + Pure Obsidian Dark)
+   ========================================================================== */
+:root {
+  --font-persian: "Vazirmatn Local", "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --font-latin: "Plus Jakarta Sans Local", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --canvas-bg: #ffffff;
+  --canvas-warm: #fffbf7;
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
+  --surface-glass-subtle: rgba(255, 251, 247, 0.65);
+  --border-glass: rgba(249, 115, 22, 0.18);
+  --border-glass-hover: rgba(249, 115, 22, 0.38);
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --shadow-glass: 0 20px 50px -15px rgba(15, 23, 42, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  --shadow-glass-lg: 0 28px 70px -20px rgba(15, 23, 42, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --accent-orange: #f97316;
+  --accent-orange-deep: #ea580c;
+  --accent-orange-light: #fb923c;
+  --accent-tint: rgba(249, 115, 22, 0.12);
+  --grid-dot-color: rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --canvas-bg: #050507;
+  --canvas-warm: #0c0908;
+  --surface-glass: rgba(14, 13, 18, 0.74);
+  --surface-glass-strong: rgba(16, 15, 22, 0.88);
+  --surface-glass-subtle: rgba(20, 18, 25, 0.58);
+  --border-glass: rgba(249, 115, 22, 0.24);
+  --border-glass-hover: rgba(251, 146, 60, 0.48);
+  --border-hairline: rgba(248, 250, 252, 0.08);
+  --shadow-glass: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --shadow-glass-lg: 0 32px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-orange: #f97316;
+  --accent-orange-deep: #ea580c;
+  --accent-orange-light: #fb923c;
+  --accent-tint: rgba(249, 115, 22, 0.2);
+  --grid-dot-color: rgba(248, 250, 252, 0.065);
+}
+
+/* ==========================================================================
+   Base Typography & Document Flow
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-persian);
+  color: var(--text-primary);
+  background-color: var(--canvas-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: linear-gradient(180deg, var(--canvas-bg) 0%, var(--canvas-warm) 55%, var(--canvas-bg) 100%);
+  color: var(--text-primary);
+  font-feature-settings: "ss01" 1;
+  transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+  font-feature-settings: normal;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: normal;
+}
+
+/* Offset anchors so sticky header never hides section titles */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ==========================================================================
+   Signature Frosted Glass & Autumnal Orange Surfaces
+   ========================================================================== */
+.glass-panel {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--border-glass-hover);
+}
+
+.glass-panel-strong {
+  background-color: var(--surface-glass-strong);
+  backdrop-filter: blur(26px) saturate(195%);
+  -webkit-backdrop-filter: blur(26px) saturate(195%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+.glass-subcard {
+  background: var(--surface-glass-subtle);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid var(--border-hairline);
+  transition:
+    border-color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.glass-subcard:hover {
+  border-color: var(--border-glass-hover);
+}
+
+.btn-orange-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 14px 32px -10px rgba(234, 88, 12, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms ease;
+}
+
+.btn-orange-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 80%
+  );
+  transform: translateX(120%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-orange-glass:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 40px -10px rgba(234, 88, 12, 0.62),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-orange-glass:hover::after {
+  transform: translateX(-120%);
+}
+
+.btn-orange-glass:active {
+  transform: scale(0.98);
+}
+
+.text-orange-gradient {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-orange-gradient {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   GPU-Composited Keyframe Animations
+   ========================================================================== */
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-42px, 34px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(48px, -28px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, -38px, 0) scale(1.05);
+  }
+}
+
+@keyframes wordMaskReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+@keyframes sonarPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes artemisFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 22s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 26s ease-in-out infinite;
+}
+
+.animate-orb-c {
+  animation: orbDriftC 30s ease-in-out infinite;
+}
+
+.animate-word-reveal {
+  display: inline-block;
+  opacity: 0;
+  animation: wordMaskReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-artemis-float {
+  animation: artemisFloat 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-scroll-cue {
+  animation: scrollCueFloat 2.4s ease-in-out infinite;
+}
+
+.animate-sonar {
+  animation: sonarPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Architectural dot-grid backdrop */
+.bg-architectural-grid {
+  background-image: radial-gradient(var(--grid-dot-color) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+/* Custom Range Scrubber for Artemis Audio Player */
+.audio-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.audio-scrubber::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.audio-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f97316;
+  border: 2px solid #ffffff;
+  margin-top: -4.5px;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.55);
+  transition: transform 150ms ease;
+}
+
+.audio-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.audio-scrubber::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.audio-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f97316;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.55);
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-orb-c,
+  .animate-artemis-float,
+  .animate-scroll-cue,
+  .animate-sonar {
+    animation: none !important;
+  }
+  .animate-word-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

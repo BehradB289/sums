@@ -1,0 +1,6 @@
+{
+  "name": "نمایشگاه پاییزی علوم پزشکی شیراز",
+  "description": "نمایشگاه فصلی پژوهشی مجتمع آموزشی ـ فرهنگی دانشگاه علوم پزشکی شیراز به مناسبت هفته پژوهش و فناوری ناحیه ۲ شیراز",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
