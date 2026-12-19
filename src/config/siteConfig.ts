@@ -297,16 +297,13 @@ export const siteConfig: SiteConfig = {
 
     institutionalLogos: {
       sectionTitle: 'با همراهی نهادهای علمی، آموزشی و مجتمع میزبان',
-      // تصاویر رسمی لوگوها را با همین نام‌ها در پوشه public قرار دهید:
-      // 1) public/logo-razi.png    -> پژوهش‌سرای رازی ناحیه ۲ شیراز
-      // 2) public/logo-nahieh2.png -> اداره آموزش و پرورش ناحیه ۲ شیراز
-      // 3) public/logo-sums.png    -> دانشگاه علوم پزشکی شیراز
-      // 4) public/complex-logo.png -> مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز (از قبل قرار داده شده)
+      // تصاویر رسمی لوگوها (نسخه سبک WebP برای بارگذاری فوری + نسخه اصلی باکیفیت PNG در پس‌زمینه):
       logos: [
         {
           id: 'logo-razi',
           name: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
           department: 'همراه و پشتیبان پژوهشی',
+          logoLitePath: './logo-razi-lite.webp',
           logoPath: './logo-razi.png',
           fallbackVariant: 3,
         },
@@ -314,6 +311,7 @@ export const siteConfig: SiteConfig = {
           id: 'logo-nahieh2',
           name: 'اداره آموزش و پرورش ناحیه ۲ شیراز',
           department: 'واحد پژوهش و فناوری',
+          logoLitePath: './logo-nahieh2-lite.webp',
           logoPath: './logo-nahieh2.png',
           fallbackVariant: 1,
         },
@@ -321,6 +319,7 @@ export const siteConfig: SiteConfig = {
           id: 'logo-sums',
           name: 'دانشگاه علوم پزشکی شیراز',
           department: 'حامی علمی و نهادی',
+          logoLitePath: './logo-sums-lite.webp',
           logoPath: './logo-sums.png',
           fallbackVariant: 0,
         },

@@ -181,25 +181,14 @@ export function AcknowledgementsSection({ onBackToTop }: AcknowledgementsSection
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {institutionalLogos.logos.map((logo, idx) => {
-              const isSchoolSeal = logo.id === 'logo-school';
               const cardContent = (
                 <div className="glass-subcard group flex h-full flex-col items-center rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-orange-500/10">
-                  <div
-                    className={`flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28 ${
-                      isSchoolSeal
-                        ? 'border border-orange-500/30 bg-white/95 p-1.5 shadow-md shadow-orange-500/12 dark:bg-black'
-                        : ''
-                    }`}
-                  >
+                  <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-orange-500/30 bg-white/95 p-2 shadow-md shadow-orange-500/12 transition-transform duration-300 group-hover:scale-105 dark:bg-black sm:h-28 sm:w-28">
                     <ResilientImage
                       src={logo.logoLitePath ?? logo.logoPath}
                       hdSrc={logo.logoLitePath ? logo.logoPath : undefined}
                       alt={logo.name}
-                      className={
-                        isSchoolSeal
-                          ? 'h-full w-full object-contain'
-                          : 'h-full w-full rounded-2xl border border-orange-500/20 bg-white/95 object-contain p-2 shadow-sm'
-                      }
+                      className="h-full w-full object-contain"
                       fallback={
                         <InstitutionalCrestFallback index={logo.fallbackVariant ?? idx} />
                       }

@@ -33,13 +33,20 @@ export function PagePreloader({ theme }: PagePreloaderProps) {
     const params = new URLSearchParams(window.location.search);
     const forcePreview = params.get('previewLoader') === '1';
 
-    const assetPaths = [
-      siteConfig.header.schoolLogoLitePath,
-      siteConfig.hero.schoolPhotoLitePath,
-      siteConfig.artemisSection.environmentImageLitePath,
-    ].map((path) => resolvePublicAsset(path, import.meta.env.BASE_URL));
+    const institutionalLitePaths = siteConfig.closingSection.institutionalLogos.logos
+      .map((logo) => logo.logoLitePath)
+      .filter((p): p is string => Boolean(p));
 
-    // Total tasks = 3 lightweight critical images (~276 KB combined)
+    const assetPaths = Array.from(
+      new Set([
+        siteConfig.header.schoolLogoLitePath,
+        siteConfig.hero.schoolPhotoLitePath,
+        siteConfig.artemisSection.environmentImageLitePath,
+        ...institutionalLitePaths,
+      ])
+    ).map((path) => resolvePublicAsset(path, import.meta.env.BASE_URL));
+
+    // Total tasks = all 6 lightweight critical images (~364 KB combined)
     const totalTasks = assetPaths.length;
     let completedTasks = 0;
     let finished = false;
