@@ -16,6 +16,11 @@ export interface AcknowledgementGroup {
   roleTitle: string;
   badgeLabel: string;
   people: AckPerson[];
+  link?: {
+    label: string;
+    url: string;
+    handle: string;
+  };
 }
 
 export interface InstitutionalLogo {
@@ -24,6 +29,7 @@ export interface InstitutionalLogo {
   department: string;
   logoPath: string;
   logoLitePath?: string;
+  fallbackVariant?: number;
   websiteUrl?: string;
 }
 
@@ -93,11 +99,6 @@ export interface SiteConfig {
     acknowledgements: {
       sectionTitle: string;
       sectionSubtitle: string;
-      draftNotice: {
-        enabled: boolean;
-        badge: string;
-        text: string;
-      };
       groups: AcknowledgementGroup[];
     };
     institutionalLogos: {
@@ -213,78 +214,115 @@ export const siteConfig: SiteConfig = {
     acknowledgements: {
       sectionTitle: 'سپاس و قدردانی از همراهان نمایشگاه',
       sectionSubtitle:
-        'برپایی این رویداد پژوهشی در سطح مجتمع، حاصل همدلی، هدایت علمی و تلاش شبانه‌روزی مدیران، مربیان، معلمان، داوران و دانش‌آموزان پرتلاش است.',
-      // پس از دریافت متن‌ها و اسامی رسمی تأییدشده از مدیریت مجتمع، enabled را false کنید:
-      draftNotice: {
-        enabled: true,
-        badge: 'نسخه پیش‌نمایش و نمونه موقت',
-        text: 'اسامی و متن‌های این بخش در حال حاضر به‌صورت آزمایشی و نمونه جهت ارائه پیش‌نمایش به مجتمع قرار گرفته‌اند؛ پس از تأیید نهایی مدیریت و دریافت فهرست رسمی تقدیرنامه‌ها، متون اصلی در این قسمت جایگزین خواهند شد.',
-      },
-      // برای افزودن نقش یا فرد جدید، کافی است یک مورد تازه به آرایه زیر اضافه کنید:
+        'برپایی این رویداد پژوهشی در سطح مجتمع، حاصل همدلی، هدایت علمی و پشتیبانی نهادهای پژوهشی، آموزشی، دانشگاهی و تلاش ارزشمند همراهان مجتمع است.',
       groups: [
         {
-          id: 'ack-principal',
-          roleTitle: 'مدیریت محترم مجتمع',
-          badgeLabel: 'هدایت و حمایت اجرایی',
+          id: 'ack-razi',
+          roleTitle: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
+          badgeLabel: 'همراهی و هدایت پژوهشی',
           people: [
-            { name: 'مدیریت مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز', subtitle: 'حمایت همه‌جانبه از فرهنگ پژوهش در سراسر مجتمع' },
-            { name: 'شورای راهبردی و آموزشی مجتمع', subtitle: 'برنامه‌ریزی کلان رویدادهای هفته پژوهش' },
-          ],
-        },
-        {
-          id: 'ack-research',
-          roleTitle: 'معاونت پژوهشی و فناوری مجتمع',
-          badgeLabel: 'دبیرخانه علمی نمایشگاه',
-          people: [
-            { name: 'واحد پژوهش و آزمایشگاه‌های مجتمع', subtitle: 'ارزیابی، مشاوره و استانداردسازی آثار علمی' },
-            { name: 'سرپرستان کارگاه‌های علمی پاییزی', subtitle: 'راهبری تیم‌های پژوهشی دانش‌آموزان' },
+            {
+              name: 'مدیریت و کارشناسان پژوهش‌سرای رازی ناحیه ۲',
+              subtitle: 'هدایت علمی، برگزاری کارگاه‌ها و پشتیبانی از طرح‌های پژوهشی',
+            },
+            {
+              name: 'مربیان و داوران تخصصی پژوهش‌سرا',
+              subtitle: 'مشاوره علمی و داوری آثار پژوهشگران دانش‌آموز',
+            },
           ],
         },
         {
           id: 'ack-district',
-          roleTitle: 'کارشناسی پژوهش ناحیه ۲ شیراز',
-          badgeLabel: 'نظارت و هماهنگی منطقه‌ای',
+          roleTitle: 'اداره آموزش و پرورش ناحیه ۲ شیراز',
+          badgeLabel: 'پشتیبانی و هماهنگی منطقه‌ای',
           people: [
-            { name: 'واحد پژوهش و فناوری آموزش و پرورش ناحیه ۲', subtitle: 'حمایت از برگزاری نمایشگاه فصلی ناحیه' },
-            { name: 'کمیته ارزیابی نمایشگاه‌های دانش‌آموزی', subtitle: 'داوری تخصصی و ترویج علم' },
+            {
+              name: 'ریاست و معاونت آموزش و پرورش ناحیه ۲ شیراز',
+              subtitle: 'حمایت از برگزاری نمایشگاه فصلی هفته پژوهش',
+            },
+            {
+              name: 'واحد پژوهش و فناوری ناحیه ۲',
+              subtitle: 'نظارت، برنامه‌ریزی و ترویج فرهنگ پژوهش دانش‌آموزی',
+            },
           ],
         },
         {
-          id: 'ack-mentors',
-          roleTitle: 'معلمان، مربیان و داوران علمی',
-          badgeLabel: 'کادر آموزشی تمامی مقاطع',
+          id: 'ack-sums',
+          roleTitle: 'دانشگاه علوم پزشکی شیراز',
+          badgeLabel: 'حمایت علمی و نهادی',
           people: [
-            { name: 'مربیان و آموزگاران کودکستان و دبستان مجتمع', subtitle: 'پرورش کنجکاوی و خلاقیت علمی از کودکی' },
-            { name: 'دبیران تخصصی و داوران متوسطه مجتمع', subtitle: 'هدایت علمی، روش‌شناسی و داوری پژوهش‌ها' },
+            {
+              name: 'دانشگاه علوم پزشکی و خدمات بهداشتی درمانی شیراز',
+              subtitle: 'پشتیبانی علمی و فرهنگی از رویدادهای پژوهشی مجتمع',
+            },
+            {
+              name: 'همراهان علمی و فرهنگی دانشگاه',
+              subtitle: 'تقویت پیوند پژوهش دانش‌آموزی و علوم پزشکی',
+            },
           ],
         },
         {
-          id: 'ack-tech',
-          roleTitle: 'تیم طراحی، توسعه و زیرساخت فنی',
+          id: 'ack-complex',
+          roleTitle: 'مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز',
+          badgeLabel: 'میزبان و برگزارکننده نمایشگاه',
+          people: [
+            {
+              name: 'مدیریت، معاونت پژوهشی و کادر اجرایی مجتمع',
+              subtitle: 'میزبانی و ساماندهی کامل نمایشگاه پاییزی هفته پژوهش',
+            },
+            {
+              name: 'معلمان، مربیان و دانش‌آموزان تمامی مقاطع مجتمع',
+              subtitle: 'از کودکستان تا دبیرستان؛ خلق آثار علمی و همراهی صمیمانه',
+            },
+          ],
+        },
+        {
+          id: 'ack-dev',
+          roleTitle: 'طراحی و توسعه سامانه نمایشگاه',
           badgeLabel: 'مهندسی وب و هوش مصنوعی',
           people: [
-            { name: 'تیم توسعه سکوی نمایشگاه و اژدر خان', subtitle: 'طراحی رابط کاربری، مدل سه‌بعدی و استقرار' },
-            { name: 'تیم مستندسازی و رسانه مجتمع', subtitle: 'ثبت آثار و تولید محتوای دیجیتال' },
+            {
+              name: 'طراح و توسعه‌دهنده وب‌سایت، ویترین و راهنمای هوشمند اژدر خان',
+              subtitle: 'طراحی رابط کاربری، پیاده‌سازی فنی، بهینه‌سازی و استقرار سامانه نمایشگاه',
+            },
           ],
+          link: {
+            label: 'مشاهده صفحه گیت‌هاب توسعه‌دهنده',
+            url: 'https://github.com/BehradB289',
+            handle: 'github.com/BehradB289',
+          },
         },
       ],
     },
 
     institutionalLogos: {
-      sectionTitle: 'با همراهی مقاطع تحصیلی مجتمع و نهادهای آموزشی ناحیه',
-      // تصاویر رسمی لوگوها را در پوشه public قرار دهید (لوگوی مجتمع به صورت پیش‌فرض متصل شده است):
+      sectionTitle: 'با همراهی نهادهای علمی، آموزشی و مجتمع میزبان',
+      // تصاویر رسمی لوگوها را با همین نام‌ها در پوشه public قرار دهید:
+      // 1) public/logo-razi.png    -> پژوهش‌سرای رازی ناحیه ۲ شیراز
+      // 2) public/logo-nahieh2.png -> اداره آموزش و پرورش ناحیه ۲ شیراز
+      // 3) public/logo-sums.png    -> دانشگاه علوم پزشکی شیراز
+      // 4) public/complex-logo.png -> مجتمع آموزشی ـ فرهنگی علوم پزشکی شیراز (از قبل قرار داده شده)
       logos: [
         {
-          id: 'logo-levels',
-          name: 'مقاطع تحصیلی مجتمع (کودکستان تا دبیرستان)',
-          department: 'مشارکت تمامی پایه‌های آموزشی',
-          logoPath: './logo-levels.png',
+          id: 'logo-razi',
+          name: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
+          department: 'همراه و پشتیبان پژوهشی',
+          logoPath: './logo-razi.png',
+          fallbackVariant: 3,
         },
         {
-          id: 'logo-edu-d2',
-          name: 'آموزش و پرورش ناحیه ۲ شیراز',
+          id: 'logo-nahieh2',
+          name: 'اداره آموزش و پرورش ناحیه ۲ شیراز',
           department: 'واحد پژوهش و فناوری',
-          logoPath: './logo-edu-district2.png',
+          logoPath: './logo-nahieh2.png',
+          fallbackVariant: 1,
+        },
+        {
+          id: 'logo-sums',
+          name: 'دانشگاه علوم پزشکی شیراز',
+          department: 'حامی علمی و نهادی',
+          logoPath: './logo-sums.png',
+          fallbackVariant: 0,
         },
         {
           id: 'logo-school',
@@ -292,12 +330,7 @@ export const siteConfig: SiteConfig = {
           department: 'میزبان نمایشگاه پاییزی',
           logoLitePath: './complex-logo-lite.webp',
           logoPath: './complex-logo.png',
-        },
-        {
-          id: 'logo-committee',
-          name: 'کمیته پژوهش و فناوری مجتمع',
-          department: 'دبیرخانه اجرایی آثار',
-          logoPath: './logo-research-committee.png',
+          fallbackVariant: 2,
         },
       ],
     },

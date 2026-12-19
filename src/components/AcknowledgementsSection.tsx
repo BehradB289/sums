@@ -97,74 +97,78 @@ export function AcknowledgementsSection({ onBackToTop }: AcknowledgementsSection
           </p>
         </div>
 
-        {/* Presentation Draft Notice Banner (easily disabled in siteConfig once official credits are approved) */}
-        {acknowledgements.draftNotice.enabled && (
-          <div
-            role="note"
-            className="mx-auto mt-6 max-w-3xl rounded-2xl border border-amber-500/35 bg-amber-50/85 px-4 py-3.5 text-right shadow-sm backdrop-blur-md dark:border-amber-400/30 dark:bg-amber-500/10 sm:px-5 sm:py-4"
-          >
-            <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300">
-                <svg
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <circle cx="10" cy="10" r="8" />
-                  <path d="M10 6.5V10.5" />
-                  <circle cx="10" cy="13.5" r="0.6" fill="currentColor" />
-                </svg>
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs font-extrabold text-amber-900 dark:text-amber-200 sm:text-sm">
-                  {acknowledgements.draftNotice.badge}
-                </p>
-                <p className="mt-1 text-xs leading-7 font-medium text-amber-900/85 dark:text-amber-100/85 sm:text-[13px]">
-                  {acknowledgements.draftNotice.text}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {acknowledgements.groups.map((group) => (
-            <article
-              key={group.id}
-              className="glass-panel glass-panel-hover flex flex-col rounded-3xl p-6"
-            >
-              {/* Role Header */}
-              <div className="flex flex-col gap-1">
-                <span className="text-xs font-bold text-orange-700 dark:text-orange-400">
-                  {group.badgeLabel}
-                </span>
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-50">
-                  {group.roleTitle}
-                </h3>
-              </div>
+          {acknowledgements.groups.map((group) => {
+            const isFeaturedCard = Boolean(group.link);
+            return (
+              <article
+                key={group.id}
+                className={`glass-panel glass-panel-hover flex flex-col rounded-3xl p-6 ${
+                  isFeaturedCard ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                {/* Role Header */}
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-bold text-orange-700 dark:text-orange-400">
+                    {group.badgeLabel}
+                  </span>
+                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-50">
+                    {group.roleTitle}
+                  </h3>
+                </div>
 
-              {/* Honored Individuals / Committees List */}
-              <ul className="mt-4 divide-y divide-slate-900/8 border-t border-slate-900/8 dark:divide-white/10 dark:border-white/10">
-                {group.people.map((person, pIdx) => (
-                  <li key={`${group.id}-${pIdx}`} className="py-3 first:pt-3.5 last:pb-0">
-                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                      {person.name}
-                    </p>
-                    {person.subtitle && (
-                      <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
-                        {person.subtitle}
+                {/* Honored Institutions / Individuals List */}
+                <ul className="mt-4 divide-y divide-slate-900/8 border-t border-slate-900/8 dark:divide-white/10 dark:border-white/10">
+                  {group.people.map((person, pIdx) => (
+                    <li key={`${group.id}-${pIdx}`} className="py-3 first:pt-3.5 last:pb-0">
+                      <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                        {person.name}
                       </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                      {person.subtitle && (
+                        <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
+                          {person.subtitle}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Optional External Profile Link (e.g. Developer GitHub) */}
+                {group.link && (
+                  <div className="mt-auto pt-5">
+                    <a
+                      href={group.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="glass-subcard group inline-flex min-h-[46px] flex-wrap items-center gap-3 rounded-2xl border border-orange-500/25 px-4 py-2.5 text-sm font-bold text-slate-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-500/50 hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:text-slate-100 dark:hover:text-orange-300"
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white transition-transform duration-200 group-hover:scale-105 dark:bg-white dark:text-slate-950">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="h-4 w-4"
+                          aria-hidden="true"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            clipRule="evenodd"
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                          />
+                        </svg>
+                      </span>
+                      <span>{group.link.label}</span>
+                      <span
+                        dir="ltr"
+                        className="font-mono-tech rounded-lg bg-orange-500/12 px-2 py-0.5 text-xs font-semibold text-orange-700 dark:bg-orange-500/20 dark:text-orange-300"
+                      >
+                        {group.link.handle}
+                      </span>
+                    </a>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </RevealSection>
 
@@ -191,8 +195,14 @@ export function AcknowledgementsSection({ onBackToTop }: AcknowledgementsSection
                       src={logo.logoLitePath ?? logo.logoPath}
                       hdSrc={logo.logoLitePath ? logo.logoPath : undefined}
                       alt={logo.name}
-                      className="h-full w-full object-contain"
-                      fallback={<InstitutionalCrestFallback index={idx} />}
+                      className={
+                        isSchoolSeal
+                          ? 'h-full w-full object-contain'
+                          : 'h-full w-full rounded-2xl border border-orange-500/20 bg-white/95 object-contain p-2 shadow-sm'
+                      }
+                      fallback={
+                        <InstitutionalCrestFallback index={logo.fallbackVariant ?? idx} />
+                      }
                     />
                   </div>
                   <p className="mt-4 text-sm font-extrabold text-slate-900 transition-colors group-hover:text-orange-700 dark:text-slate-100 dark:group-hover:text-orange-300">
