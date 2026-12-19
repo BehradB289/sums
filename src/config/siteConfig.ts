@@ -217,17 +217,17 @@ export const siteConfig: SiteConfig = {
         'برپایی این رویداد پژوهشی در سطح مجتمع، حاصل همدلی، هدایت علمی و پشتیبانی نهادهای پژوهشی، آموزشی، دانشگاهی و تلاش ارزشمند همراهان مجتمع است.',
       groups: [
         {
-          id: 'ack-razi',
-          roleTitle: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
-          badgeLabel: 'همراهی و هدایت پژوهشی',
+          id: 'ack-sums',
+          roleTitle: 'دانشگاه علوم پزشکی شیراز',
+          badgeLabel: 'حمایت علمی و نهادی',
           people: [
             {
-              name: 'مدیریت و کارشناسان پژوهش‌سرای رازی ناحیه ۲',
-              subtitle: 'هدایت علمی، برگزاری کارگاه‌ها و پشتیبانی از طرح‌های پژوهشی',
+              name: 'دانشگاه علوم پزشکی و خدمات بهداشتی درمانی شیراز',
+              subtitle: 'پشتیبانی علمی و فرهنگی از رویدادهای پژوهشی مجتمع',
             },
             {
-              name: 'مربیان و داوران تخصصی پژوهش‌سرا',
-              subtitle: 'مشاوره علمی و داوری آثار پژوهشگران دانش‌آموز',
+              name: 'همراهان علمی و فرهنگی دانشگاه',
+              subtitle: 'تقویت پیوند پژوهش دانش‌آموزی و علوم پزشکی',
             },
           ],
         },
@@ -247,17 +247,17 @@ export const siteConfig: SiteConfig = {
           ],
         },
         {
-          id: 'ack-sums',
-          roleTitle: 'دانشگاه علوم پزشکی شیراز',
-          badgeLabel: 'حمایت علمی و نهادی',
+          id: 'ack-razi',
+          roleTitle: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
+          badgeLabel: 'همراهی و هدایت پژوهشی',
           people: [
             {
-              name: 'دانشگاه علوم پزشکی و خدمات بهداشتی درمانی شیراز',
-              subtitle: 'پشتیبانی علمی و فرهنگی از رویدادهای پژوهشی مجتمع',
+              name: 'مدیریت و کارشناسان پژوهش‌سرای رازی ناحیه ۲',
+              subtitle: 'هدایت علمی، برگزاری کارگاه‌ها و پشتیبانی از طرح‌های پژوهشی',
             },
             {
-              name: 'همراهان علمی و فرهنگی دانشگاه',
-              subtitle: 'تقویت پیوند پژوهش دانش‌آموزی و علوم پزشکی',
+              name: 'مربیان و داوران تخصصی پژوهش‌سرا',
+              subtitle: 'مشاوره علمی و داوری آثار پژوهشگران دانش‌آموز',
             },
           ],
         },
@@ -300,12 +300,12 @@ export const siteConfig: SiteConfig = {
       // تصاویر رسمی لوگوها (نسخه سبک WebP برای بارگذاری فوری + نسخه اصلی باکیفیت PNG در پس‌زمینه):
       logos: [
         {
-          id: 'logo-razi',
-          name: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
-          department: 'همراه و پشتیبان پژوهشی',
-          logoLitePath: './logo-razi-lite.webp',
-          logoPath: './logo-razi.png',
-          fallbackVariant: 3,
+          id: 'logo-sums',
+          name: 'دانشگاه علوم پزشکی شیراز',
+          department: 'حامی علمی و نهادی',
+          logoLitePath: './logo-sums-lite.webp',
+          logoPath: './logo-sums.png',
+          fallbackVariant: 0,
         },
         {
           id: 'logo-nahieh2',
@@ -316,12 +316,12 @@ export const siteConfig: SiteConfig = {
           fallbackVariant: 1,
         },
         {
-          id: 'logo-sums',
-          name: 'دانشگاه علوم پزشکی شیراز',
-          department: 'حامی علمی و نهادی',
-          logoLitePath: './logo-sums-lite.webp',
-          logoPath: './logo-sums.png',
-          fallbackVariant: 0,
+          id: 'logo-razi',
+          name: 'پژوهش‌سرای رازی ناحیه ۲ شیراز',
+          department: 'همراه و پشتیبان پژوهشی',
+          logoLitePath: './logo-razi-lite.webp',
+          logoPath: './logo-razi.png',
+          fallbackVariant: 3,
         },
         {
           id: 'logo-school',
